@@ -1,7 +1,7 @@
 # How to convert .txt files to .json files
 All the content from the old website is stored in `public/old_articles` folder as text files. In order for the new website to use them, we need to convert them into JSON files.
 
-Use the `old_to_new_content_converter.py` script in the `public/script` to do so.
+Use the `parse_txt_to_json.py` script in the `public/script` to do so.
 
 # Instruction
 #### 1. Update text files
@@ -23,7 +23,7 @@ For example:
 #### 2. Go to the `public/script` folder.
 #### 3. Run the following command:
 ```
-   python old_to_new_content_converter.py ../old_articles/volume_{n} ../content/volume_{n}
+   python parse_txt_to_json.py ../old_articles/volume_{n} ../content/volume_{n}
 ```
 This command will convert all text files found in the `public/old_articles/volume_{n}` folder to JSON files and store them into `public/content/volume_{n}`
 
