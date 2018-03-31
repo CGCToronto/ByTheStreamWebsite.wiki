@@ -20,8 +20,6 @@ For example:
 
 内容如下。。。。。。
 ```
-Sharing from 
-```
 #### 2. Go to the `public/script` folder.
 #### 3. Run the following command:
 ```
