@@ -23,7 +23,7 @@ For example:
 #### 2. Go to the `public/script` folder.
 #### 3. Run the following command:
 ```
-   python parse_txt_to_json.py ../old_articles/volume_{n} ../content/volume_{n}
+   python parse_txt_to_json.py {n} ../old_articles/volume_{n} ../content/volume_{n}
 ```
 This command will convert all text files found in the `public/old_articles/volume_{n}` folder to JSON files and store them into `public/content/volume_{n}`
 
