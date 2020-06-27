@@ -62,7 +62,7 @@ Add image tags in all the text files. Assuming that you copied all the necessary
 ```
 normal text
 normal text
-<[IMAGE-FILE-NAME]>
+<[IMAGE-FILE-NAME],[DESCRIPTION]>
 normal text
 normal text
 ```
@@ -87,6 +87,11 @@ You want to add an image named "cross.jpg" to show in an article named "1_prayer
 ```
 
 "cross.jpg" must be inside `[PROJECT_LOCATION]/public/content/volume_[VOLUME_NUMBER]/images/` directory.
+
+If you want to add a description underneath the image, simply append the description like this:
+```
+<cross.jpg,图上为本文作者>
+```
 
 ## Step 5. Add a metadata.txt file.
 Create a new `metadata.txt` file in `[PROJECT_LOCATION]/public/text/volume_[VOLUME_NUMBER]` directory.
