@@ -1,32 +1,49 @@
 # Overview
-This document explains the process of uploading a new volume from start to finish. You will find all the details you need in order to upload a new volume. Please note, this process can be done within a Mac environment, Windows environment hasn't been tested so please keep that in mind.
+This document explains the process of uploading a new volume from start to finish. You will find all the details you need in order to upload a new volume.
 
-## Step 1. Download all the .docx files and images to your local drive.
+## Download all the .docx files and images to your local drive.
 ### .docx Files
-Move all the .docx files into the folder: `[PROJECT_LOCATION]/public/docs/[VOLUME_NUMBER]`, make sure that they are named properly.
+Move all the .docx files into a folder of your choice and make sure that they are all named with the following convention: `[ARTICLE_INDEX]_[NAME]_[CHARACTER_VERSION].docx`
 
-The proper naming convention is `[ARTICLE_INDEX]_[NAME]_[CHARACTER_VERSION].docx`.
-
-For example, in your folder it should have something like this:
+For example, in your folder it should have something that looks like this:
 ```
-1_prayer_s.docx
-1_prayer_t.docx
-2_lixiuquan_s.docx
-2_lixiuquan_t.docx
-...
+|-- your-folder
+        |-- 1_prayer_s.docx
+        |-- 1_prayer_t.docx
+        |-- 2_lixiuquan_s.docx
+        |-- 2_lixiuquan_t.docx
+        ...
 ```
 
 ### Image Files
-Move all the images into this folder: `[PROJECT_LOCATION]/public/content/volume_[VOLUME_NUMBER]/images/`
+Move all the images into this folder: `[REPO_DIR]/public/content/volume_[VOLUME_NUMBER]/images/`, and make sure that they also follow the same naming convention: `[ARTICLE_INDEX]_[NAME]_[IMG_INDEX].[IMG_EXTENSION]`.
 
-## Step 2. Convert .docx files to .txt files to prepare for pre-processing.
-Make sure that your environment has Python installed, and then run the following commands in a terminal:
-```
-$ cd [PROJECT_LOCATION]/public/scripts/
-$ python doc_to_txt.py [VOLUME_NUMBER]
-```
+For example, if your repository directory on your computer is `D:/ByTheStreamWebsite`, and you are uploading volume 81, then your folder should look like this:
+![image](https://github.com/user-attachments/assets/7d6ee230-3d12-44cb-962b-c77d28b302ad)
 
-Once you run these commands, you can go to `[PROJECT_LOCATION]/public/text/volume_[VOLUME_NUMBER]` to verify that you have all the .txt versions of the previous files in this folder.
+## Open Upload Utility Application
+For the following steps, you will need to run an application from the repository called `Xishuipang Upload Utility.exe` to complete. This application simplifies a few steps along the uploading process. The upload utility application can be found here: `[REPO_DIR]/public/UploadUtility/Xishuipang Upload Utility.exe`. Run the application and it should look like this:
+
+![image](https://github.com/user-attachments/assets/21e26b7c-3f78-4745-8e5b-c8d90f8f43b6)
+
+> Note: If the application can't be started, you might need to install .NET core library on your PC in order to proceed, please reach out to your project > IT to resolve this issue.
+
+### Folder Paths Quick Set
+Enter the volume number to be uploaded and press the **Quick Set** button to quickly set all the folder paths for the following steps. For example, if you are uploading volume 81, simply change the volume number to 81:
+
+![image](https://github.com/user-attachments/assets/5ff1de47-8bd4-497e-b280-bcc2591d0dd0)
+
+Notice the path changes in the following fields.
+
+## Convert .docx files to text files
+- Enter the folder path of the folder where you put all the .docx files earlier, you can use the **...** button on the right to select the folder using the File Explorer.
+- Assuming you've used the **Quick Set** button to set the paths, you should see the destination direction for .txt files already filled.
+- Press the **Convert .doc to .txt** button for the conversion, it will take a short while and you will see a popup indicating a successful conversion.
+
+![image](https://github.com/user-attachments/assets/a322caf5-8a1a-404f-bf79-c41d40c04c7c)
+
+## Pre-processing text files
+Once the conversion is complete, press **Open Text Files Folder** button to open the folder from the File Explorer, verify that you have all the .txt versions of the .docx files that you had before, and the filenames of the text files match with the filenames of the doc files:
 ```
 1_prayer_s.txt
 1_prayer_t.txt
@@ -35,9 +52,9 @@ Once you run these commands, you can go to `[PROJECT_LOCATION]/public/text/volum
 ...
 ```
 
-## Step 3. Pre-processing text files.
-Go to `[PROJECT_LOCATION]/public/text/volume_[VOLUME_NUMBER]`, now we need to clean up all the text files created from .docx files.
-For each text file, make sure that they follow this format:
+![image](https://github.com/user-attachments/assets/ce85c865-e11c-4f36-b48b-3d68d8ba74e3)
+
+Open all of the text files one by one and clean them up (This step can be made easier by using **VSCode**) and make sure that they all follow the same format:
 
 ```
 {category}
@@ -55,10 +72,12 @@ For example:
 内容如下。。。。。。
 ```
 
-This step prepares the text files to be parsed by a parser. Please make sure that they follow this format exactly. Otherwise you will have a good time fixing them in the JSON files later, and that's much harder to do so.
+This step prepares the text files to be parsed by a JSON parser. Please make sure that they follow this format exactly. Otherwise you will have a rough time fixing them in the JSON files later, which is much harder to do.
+
+There are plenty of examples of the previous volumes that you can follow in the `[REPO_DIR]/public/text` folder.
 
 ## Step 4. Insert image tags in text file.
-Add image tags in all the text files. Assuming that you copied all the necessary images into `[PROJECT\_LOCATION]/public/content/volume\_[VOLUME\_NUMBER]/images/`, add the image tag to where you want the image to be located within the article.
+Add image tags in all the text files. Assuming that you copied all the necessary images into `[REPO_DIR]/public/content/volume_[VOLUME_NUMBER]/images/`, add the image tag to where you want the image to be located within the article.
 ```
 normal text
 normal text
