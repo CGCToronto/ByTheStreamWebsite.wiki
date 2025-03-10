@@ -1,6 +1,9 @@
 # Overview
 This document explains the process of uploading a new volume from start to finish. You will find all the details you need in order to upload a new volume.
 
+## Clone this Repo to Your PC
+First step is to clone this repository to your computer if you haven't done so. If you already have this repo on your computer then skip this step.
+
 ## Download all the .docx files and images to your local drive.
 ### .docx Files
 Move all the .docx files into a folder of your choice and make sure that they are all named with the following convention: `[ARTICLE_INDEX]_[NAME]_[CHARACTER_VERSION].docx`
