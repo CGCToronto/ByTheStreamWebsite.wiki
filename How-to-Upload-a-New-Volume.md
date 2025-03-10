@@ -76,7 +76,7 @@ This step prepares the text files to be parsed by a JSON parser. Please make sur
 
 There are plenty of examples of the previous volumes that you can follow in the `[REPO_DIR]/public/text` folder.
 
-## Step 4. Insert image tags in text file.
+## Insert image tags in text file
 Add image tags in all the text files. Assuming that you copied all the necessary images into `[REPO_DIR]/public/content/volume_[VOLUME_NUMBER]/images/`, add the image tag to where you want the image to be located within the article.
 ```
 normal text
@@ -105,15 +105,15 @@ You want to add an image named "cross.jpg" to show in an article named "1_prayer
 我们这样的祈求祷告是奉主耶稣得胜的名求！阿们！
 ```
 
-"cross.jpg" must be inside `[PROJECT_LOCATION]/public/content/volume_[VOLUME_NUMBER]/images/` directory.
+"cross.jpg" must be inside `[REPO_DIR]/public/content/volume_[VOLUME_NUMBER]/images/` directory.
 
 If you want to add a description underneath the image, simply append the description like this:
 ```
 <cross.jpg,图上为本文作者>
 ```
 
-## Step 5. Add a metadata.txt file.
-Create a new `metadata.txt` file in `[PROJECT_LOCATION]/public/text/volume_[VOLUME_NUMBER]` directory.
+## Add a metadata.txt file
+Create a new `metadata.txt` file in `[REPO_DIR]/public/text/volume_[VOLUME_NUMBER]` directory.
 
 Add the following lines to `metadata.txt` file:
 ```
@@ -128,14 +128,25 @@ Replace each field with the actual data for that volume.
 
 This file is very important in the parsing process!!! They will be inserted in the final JSON files.
 
-## Step 6. Convert processed .txt files to JSON files.
-Open your terminal again, change the directory to `[PROJECT_LOCATION]/public/scripts/`, and then run the `parse_txt_to_json.py` script.
-```
-$ cd [PROJECT_LOCATION]/public/scripts/
-$ python parse_txt_to_json.py [VOLUME_NUMBER]
-```
+In the end, your folder should look like this:
 
-Verify that you have successfully converted all the text files to JSON files by going to `[PROJECT_LOCATION]/public/content/volume_[VOLUME_NUMBER]` directory, you should be able to see a list of JSON files, with the same name as the text files, plus two table of content JSON files, one in simplified Chinese and the other in traditional Chinese.
+![image](https://github.com/user-attachments/assets/a95d6bc7-1517-4b2d-ac9e-b46e9a1aa509)
+
+## Convert processed txt files to JSON files
+Once you complete the previous steps, go back to the Upload Utility application, and press the **Convert .txt to .json** button, it will parse all the text files that you processed to JSON files, and store them in another folder. The default destination for the JSON files are in `[REPO_DIR]/public/content/volume_[VOLUME_NUMBER]`. If you used the Quick set option in the Upload Utility application previously, the directory should be set automatically.
+
+Once the process is completed, it should look like this:
+
+![image](https://github.com/user-attachments/assets/47f56480-0fdf-461f-b9f5-00f08820b548)
+
+Press Ok to close the popup window.
+
+
+Use the arrow button on the right to quickly open the folder that contains all the JSON files in the File Explorer
+
+![image](https://github.com/user-attachments/assets/45a7388f-d715-4ed0-9452-04110b5d8462)
+
+Verify that you have successfully converted all the text files to JSON files, you should be able to see a list of JSON files, with the same name as the text files, plus two table of content JSON files, one in simplified Chinese and the other in traditional Chinese.
 ```
 1_prayer_s.json
 1_prayer_t.json
@@ -144,20 +155,27 @@ table_of_content_s.json
 table_of_content_t.json
 ```
 
-## Step 7. Push all the JSON files to MongoDB.
-Open your terminal again, run the `push_json_to_database.js` script in `[PROJECT_LOCATION]/public/scripts/`
+## Push all the JSON files to MongoDB
+Once you have verified that all the JSON files are parsed correctly, use the **Upload to MongoDB** button to upload all the JSON files to MongoDB:
+
+![image](https://github.com/user-attachments/assets/2a4987d5-4425-4382-9da2-eedb211da3a4)
+
+This pushes all the JSON files we just created to MongoDB so that they will be available online for other people to see. After this step, if you visit www.xishuipang.com, you should be able to see the volume that you just uploaded showing up in the website. But at this time, notice that the articles are there, but the images are missing, don't panic and the next step will fix this up.
+
+## Commit and Push to GitHub
+Since the images are stored in the repo, we need to commit all added the images into the repo, and push the new commit to the Master branch of the repo in GitHub. For your convenience, simply add all the newly added files and commit, it should be fine, as long as the images are added as well. Use any command line consoles, or even **VSCode** to run the following commands from repo's root directory:
+
 ```
-$ cd [PROJECT_LOCATION]/public/scripts/
-$ node push_json_to_database.js [VOLUME_NUMBER]
+$ git add .
+$ git commit -m "Upload volume ..."
+$ git push
 ```
 
-This script pushes all the JSON files we just created to MongoDB so that they will be available online for other people to see.
+ByTheStreamWebsite repo has the auto deployment setup on the Master branch to automatically deploy the changes to Heroku, which is where our website is hosted. Images are stored statically in the website repo, that's how the images are retrieved and rendered on the webpages.
 
-## Step 8. Update the text on the home page, update latest volume number.
-Go to `[PROJECT_LOCATION]/views/index.ejs` and in line 56, change "阅读最新第...期" to contain the latest volume number. Save the file.
+Once you have pushed the commit to GitHub, simply wait for 5-10 minutes to wait for the auto-deployment process to complete.
 
-Go to `[PROJECT_LOCATION]/public/js/config.js, in line 23, change the value for `LATEST_VOLUME_NUMBER` to the latest volume number and save the file.
+## Check for a Successful Upload
+Once you have completed all the above steps, simply go to **www.xishuipang.com** to verify that all the articles are uploaded correctly, all images showing up, all articles have the correct title, category and author names, also check that the traditional Chinese versions are also uploaded correctly. If there are errors that need to be fixed, you would need to fix the content in the text files, convert the text files to JSON files again, and then re-upload to MongoDB using the Upload Utility.
 
-## Step 9. Commit all the changes and push to Github.
-
-## Step 10. Create a pull request from `develop-node` to `master`.
+If not, you are done and congratulations.
